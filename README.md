@@ -1,14 +1,13 @@
-# FilterTable
+# Filter Table Assignment
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.2.0.
+### Description
+The app displays a large dataset (50,000 mock records) in a table and allows filtering by different data types:
+- **Number**: age, salary (filters - min, max)
+- **String**: name, country (filters - include)
+- **Date**: date of birth (filters - before, after)
+- **Boolean**: isActive (filter - true/false)
 
-## Development server
-
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
-
-## Code scaffolding
-
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+The filtering logic is written in JavaScript and integrated with Angular’s data binding.
 
 ## Build
 
