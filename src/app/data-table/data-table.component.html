@@ -1,0 +1,66 @@
+<div>
+  <h2>Filter Table (50,000 Records)</h2>
+  <h4>We can apply filters from below options</h4>
+
+  <div>
+    <label>Name:</label>
+    <input type="text" [(ngModel)]="filters.name" (input)="applyFilters()" />
+
+    <label> Country:</label>
+    <input type="text" [(ngModel)]="filters.country" (input)="applyFilters()" />
+
+    <label> Min Age:</label>
+    <input type="number" [(ngModel)]="filters.minAge" (input)="applyFilters()" />
+
+    <label> Max Age:</label>
+    <input type="number" [(ngModel)]="filters.maxAge" (input)="applyFilters()" />
+
+    <label> Min Salary:</label>
+    <input type="number" [(ngModel)]="filters.minSalary" (input)="applyFilters()" />
+
+    <label> Max Salary:</label>
+    <input type="number" [(ngModel)]="filters.maxSalary" (input)="applyFilters()" />
+
+    <label> Start DOB:</label>
+    <input type="date" [(ngModel)]="filters.startDate" (change)="applyFilters()" />
+
+    <label> End DOB:</label>
+    <input type="date" [(ngModel)]="filters.endDate" (change)="applyFilters()" />
+
+    <label> Active:</label>
+    <select [(ngModel)]="filters.isActive" (change)="applyFilters()">
+      <option value="">All</option>
+      <option value="true">Active</option>
+      <option value="false">Inactive</option>
+    </select>
+
+    <button (click)="resetFilters()"> Reset</button>
+  </div>
+
+  <h3>Table showing details:</h3>
+    
+  <table border="1" cellspacing="0" cellpadding="4">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Salary</th>
+        <th>Country</th>
+        <th>DOB</th>
+        <th>Active</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of filteredData | slice:0:100">
+        <td>{{ item.name }}</td>
+        <td>{{ item.age }}</td>
+        <td>{{ item.salary }}</td>
+        <td>{{ item.country }}</td>
+        <td>{{ item.dob }}</td>
+        <td>{{ item.isActive ? 'Yes' : 'No' }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Showing first 100 of {{ filteredData.length }} records</p>
+</div>
